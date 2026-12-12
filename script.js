@@ -530,7 +530,10 @@
   }
 
   if (lightbox && lbStage && lbTrack) {
-    $('#lbClose').addEventListener('click', closeLightbox);
+    $('#lbClose').addEventListener('click', function () {
+      if (lbDrag.suppress) return;   // 스와이프가 닫기 버튼 위에서 끝나도 닫히지 않게
+      closeLightbox();
+    });
 
     lightbox.addEventListener('click', function (e) {
       if (lbDrag.suppress) return;
