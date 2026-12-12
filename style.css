@@ -63,11 +63,12 @@ p { margin: 0; }
 }
 .sec-eyebrow {
   font-family: var(--serif);
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 400;
   line-height: 1.1;
-  letter-spacing: .26em;
-  text-indent: .26em;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  white-space: nowrap;
   color: #C6D5BA;
   text-transform: uppercase;
 }
@@ -392,7 +393,7 @@ p { margin: 0; }
 .parent-role {
   color: var(--muted);
   white-space: nowrap;
-  font-size: 13.5px;
+  font-size: 14px;
   letter-spacing: -0.01em;
 }
 .parent-name { color: var(--muted); white-space: nowrap; }
@@ -1172,7 +1173,7 @@ p { margin: 0; }
 @media (max-width: 359px) {
   .hero-name { font-size: 20px; }
   .verse { font-size: 15px; }
-  .sec-eyebrow { font-size: 26px; }
+  .sec-eyebrow { font-size: 23px; letter-spacing: .16em; text-indent: .16em; }
   .gallery-item { flex-basis: 240px; width: 240px; height: 320px; }
   .gallery-track { padding: 0 calc((100% - 240px) / 2); }
 }
