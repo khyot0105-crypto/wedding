@@ -27,9 +27,14 @@
 - 달력에서 표시하는 예식일: `script.js`의 `buildCalendar()` 안 `weddingDate`(현재 27)
 - 디데이 기준 시각: `script.js` 맨 위 `WEDDING` (현재 2027-03-27T16:30:00+09:00)
 - 지도: 네이버 Dynamic Map(NCP Maps, `script.js`의 `MAP` 설정 — `provider: 'naver'`, `naverKeyId`에 ncpKeyId)으로 그립니다. NCP 콘솔의 Web 서비스 URL에 `https://khyot0105-crypto.github.io`가 등록되어 있어야 하며, 키는 공개되어도 되는 Client ID만 쓰고 Client Secret은 프론트엔드에 넣지 않습니다. 네이버 지도가 뜨지 않으면 Leaflet + OpenStreetMap으로 자동 대체되고, `assets/location-map.png`는 그마저 실패할 때의 대체 이미지입니다.
-- 캐시: `style.css`·`script.js`·`bgm.mp3`를 고치면 `index.html`의 `?v=...` 문자열도 함께 올려야 방문자에게 바로 반영됩니다(현재 `20261212r`).
+- 캐시: `style.css`·`script.js`·`bgm.mp3`를 고치면 `index.html`의 `?v=...` 문자열도 함께 올려야 방문자에게 바로 반영됩니다(현재 `20261212t`).
 - 배경음악: `assets/bgm.mp3`를 같은 이름으로 교체
 - 색·글꼴·여백: `style.css` 맨 위 `:root` 변수
+
+## 캘린더 저장 · 연락처 보기
+
+- **캘린더에 저장**: `assets/wedding.ics`를 엽니다(카카오톡 인앱에서는 아래 'Google 캘린더로 저장' 링크를 쓰면 확실합니다). 일정 파일에는 일시·장소·URL과 알림 2개(1주일 전, 하루 전)가 들어 있습니다. 예식 정보가 바뀌면 `assets/wedding.ics`의 `DTSTART`/`DTEND`/`SUMMARY`/`LOCATION`과 `index.html`에 있는 Google 캘린더 링크(`calendar.google.com/calendar/render?...`)를 함께 고쳐 주세요.
+- **연락처 보기**: `index.html`의 `#contactsModal` 안 `.cm-row`에서 역할·이름·`tel:`/`sms:` 번호를 고칩니다. 신랑측 3명, 신부측 2명이 들어 있습니다.
 
 ## 배포
 
