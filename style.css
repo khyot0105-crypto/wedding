@@ -1067,19 +1067,35 @@ p { margin: 0; }
 .lightbox[hidden] { display: none; }
 
 .lb-stage {
+  position: relative;
   width: 100%;
   max-width: 480px;
-  padding: 0 16px;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+.lb-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+.lb-slide {
+  flex: 0 0 100%;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 16px;
 }
-.lb-stage img {
+.lb-slide img {
   max-height: 76vh;
   width: auto;
   max-width: 100%;
   border-radius: 2px;
   object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
 }
 .lb-close {
   position: absolute;

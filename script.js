@@ -463,30 +463,58 @@
     return { goTo: goTo, items: items, getIndex: function () { return index; } };
   })();
 
-  /* ---------------- lightbox ---------------- */
+  /* ---------------- lightbox (드래그 팔로우 · 스냅 슬라이더) ---------------- */
   var lightbox = $('#lightbox');
-  var lbImg = $('#lbImg');
-  var lbCount = $('#lbCount');
   var lbStage = $('#lbStage');
+  var lbTrack = $('#lbTrack');
+  var lbCount = $('#lbCount');
   var lbIndex = 0;
   var lastFocus = null;
+  var lbDrag = { active: false, axis: null, startX: 0, startY: 0, dx: 0, moved: false, suppress: false };
 
-  function renderLightbox() {
-    if (!lbImg) return;
-    var item = GALLERY[lbIndex];
-    lbImg.src = item.src;
-    lbImg.alt = item.alt;
+  (function buildLightboxTrack() {
+    if (!lbTrack) return;
+    lbTrack.textContent = '';
+    GALLERY.forEach(function (item) {
+      var slide = document.createElement('div');
+      slide.className = 'lb-slide';
+      var img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.alt;
+      img.draggable = false;
+      slide.appendChild(img);
+      lbTrack.appendChild(slide);
+    });
+  })();
+
+  function lbWidth() { return lbStage ? lbStage.clientWidth : 0; }
+
+  function lbDraw(offset, animate) {
+    if (!lbTrack) return;
+    var w = lbWidth();
+    lbTrack.style.transition = (animate && !reducedMotion)
+      ? 'transform .42s cubic-bezier(.22, .61, .36, 1)'
+      : 'none';
+    lbTrack.style.transform = 'translate3d(' + (-(lbIndex * w) + (offset || 0)) + 'px, 0, 0)';
     if (lbCount) lbCount.textContent = (lbIndex + 1) + ' / ' + GALLERY.length;
+  }
+
+  function lbGoTo(next, animate) {
+    lbIndex = Math.max(0, Math.min(GALLERY.length - 1, next));
+    lbDraw(0, animate !== false);
+    if (gallery) gallery.goTo(lbIndex);
   }
 
   function openLightbox(i) {
     if (!lightbox) return;
     lbIndex = i;
     lastFocus = document.activeElement;
-    renderLightbox();
     lightbox.hidden = false;
     document.body.classList.add('is-locked');
-    requestAnimationFrame(function () { lightbox.classList.add('show'); });
+    requestAnimationFrame(function () {
+      lightbox.classList.add('show');
+      lbDraw(0, false);
+    });
     var closeBtn = $('#lbClose');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
@@ -495,39 +523,85 @@
     if (!lightbox || lightbox.hidden) return;
     lightbox.classList.remove('show');
     document.body.classList.remove('is-locked');
-    setTimeout(function () { lightbox.hidden = true; if (lbImg) lbImg.removeAttribute('src'); }, 300);
-    if (lightbox.contains(lastFocus) === false && lastFocus && lastFocus.focus) {
+    setTimeout(function () { lightbox.hidden = true; }, 300);
+    if (lastFocus && lastFocus.focus && !lightbox.contains(lastFocus)) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
   }
 
-  function stepLightbox(delta) {
-    lbIndex = (lbIndex + delta + GALLERY.length) % GALLERY.length;
-    renderLightbox();
-    if (gallery) gallery.goTo(lbIndex);
-  }
-
-  if (lightbox) {
+  if (lightbox && lbStage && lbTrack) {
     $('#lbClose').addEventListener('click', closeLightbox);
+
     lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox || e.target === lbStage) closeLightbox();
+      if (lbDrag.suppress) return;
+      var t = e.target;
+      var onSlide = t && t.classList && (t.classList.contains('lb-slide') || t.classList.contains('lb-track'));
+      if (t === lightbox || t === lbStage || onSlide) closeLightbox();
     });
+
     document.addEventListener('keydown', function (e) {
       if (lightbox.hidden) return;
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') lbGoTo(lbIndex - 1);
+      if (e.key === 'ArrowRight') lbGoTo(lbIndex + 1);
     });
 
-    var lbStartX = 0, lbStartY = 0, lbTracking = false;
-    lbStage.addEventListener('pointerdown', function (e) { lbTracking = true; lbStartX = e.clientX; lbStartY = e.clientY; });
-    lbStage.addEventListener('pointerup', function (e) {
-      if (!lbTracking) return;
-      lbTracking = false;
-      var dx = e.clientX - lbStartX;
-      var dy = e.clientY - lbStartY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1);
+    lbStage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      lbDrag.active = true;
+      lbDrag.axis = null;
+      lbDrag.startX = e.clientX;
+      lbDrag.startY = e.clientY;
+      lbDrag.dx = 0;
+      lbDrag.moved = false;
+      try { lbStage.setPointerCapture(e.pointerId); } catch (err) {}
     });
+
+    lbStage.addEventListener('pointermove', function (e) {
+      if (!lbDrag.active) return;
+      var dx = e.clientX - lbDrag.startX;
+      var dy = e.clientY - lbDrag.startY;
+      if (!lbDrag.axis) {
+        if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) lbDrag.axis = 'x';
+        else if (Math.abs(dy) > 6) { lbDrag.active = false; return; }
+        else return;
+      }
+      e.preventDefault();
+      lbDrag.moved = true;
+      // 1장/마지막 장 바깥으로는 저항을 줘 고무줄처럼 늘어나게
+      var atStart = lbIndex === 0 && dx > 0;
+      var atEnd = lbIndex === GALLERY.length - 1 && dx < 0;
+      lbDrag.dx = (atStart || atEnd) ? dx * 0.34 : dx;
+      lbTrack.style.transition = 'none';
+      lbTrack.style.transform = 'translate3d(' + (-(lbIndex * lbWidth()) + lbDrag.dx) + 'px, 0, 0)';
+    });
+
+    function endLbDrag() {
+      if (!lbDrag.active) return;
+      lbDrag.active = false;
+      var dx = lbDrag.dx;
+      var w = lbWidth();
+      var threshold = Math.max(46, Math.min(96, w * 0.18));
+      lbDrag.dx = 0;
+      if (lbDrag.axis === 'x' && Math.abs(dx) > threshold) {
+        if (dx < 0 && lbIndex < GALLERY.length - 1) { lbGoTo(lbIndex + 1); }
+        else if (dx > 0 && lbIndex > 0) { lbGoTo(lbIndex - 1); }
+        else { lbDraw(0, true); }
+      } else {
+        lbDraw(0, true);
+      }
+      if (lbDrag.moved) {
+        lbDrag.suppress = true;
+        setTimeout(function () { lbDrag.suppress = false; }, 80);
+      }
+      lbDrag.axis = null;
+    }
+
+    lbStage.addEventListener('pointerup', endLbDrag);
+    lbStage.addEventListener('pointercancel', endLbDrag);
+    lbStage.addEventListener('lostpointercapture', function () { if (lbDrag.active) endLbDrag(); });
+
+    window.addEventListener('resize', function () { if (!lightbox.hidden) lbDraw(0, false); });
   }
 
   /* ---------------- 약도 모달 ---------------- */
