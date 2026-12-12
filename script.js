@@ -471,6 +471,8 @@
   var lbIndex = 0;
   var lastFocus = null;
   var lbDrag = { active: false, axis: null, startX: 0, startY: 0, dx: 0, moved: false, suppress: false };
+  var lbLastSwipe = 0;
+  function lbRecentSwipe() { return Date.now() - lbLastSwipe < 450; }
 
   (function buildLightboxTrack() {
     if (!lbTrack) return;
@@ -531,12 +533,12 @@
 
   if (lightbox && lbStage && lbTrack) {
     $('#lbClose').addEventListener('click', function () {
-      if (lbDrag.suppress) return;   // 스와이프가 닫기 버튼 위에서 끝나도 닫히지 않게
+      if (lbDrag.suppress || lbRecentSwipe()) return;   // 스와이프가 닫기 버튼 위에서 끝나도 닫히지 않게
       closeLightbox();
     });
 
     lightbox.addEventListener('click', function (e) {
-      if (lbDrag.suppress) return;
+      if (lbDrag.suppress || lbRecentSwipe()) return;
       var t = e.target;
       var onSlide = t && t.classList && (t.classList.contains('lb-slide') || t.classList.contains('lb-track'));
       if (t === lightbox || t === lbStage || onSlide) closeLightbox();
@@ -595,7 +597,8 @@
       }
       if (lbDrag.moved) {
         lbDrag.suppress = true;
-        setTimeout(function () { lbDrag.suppress = false; }, 80);
+        lbLastSwipe = Date.now();
+        setTimeout(function () { lbDrag.suppress = false; }, 450);
       }
       lbDrag.axis = null;
     }
