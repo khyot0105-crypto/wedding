@@ -803,6 +803,9 @@ p { margin: 0; }
   background: #F1F2EC url(assets/location-map.png) center / cover no-repeat;
 }
 
+/* 네이버 지도가 그려지면 자체 로고를 쓰므로 OSM 저작자 표기는 숨깁니다 */
+:root[data-map-provider="naver"] .map-credit { display: none; }
+
 /* 지도 앱 3버튼 */
 .map-buttons {
   display: grid;

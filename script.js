@@ -591,13 +591,14 @@
        (Web 서비스 URL에 https://khyot0105-crypto.github.io 등록 필요)
      · VWorld 키를 받으면 tiles.url만 VWorld 2D 타일 주소로 교체하면 됩니다. */
   var MAP = {
-    provider: 'leaflet',            // 'leaflet' | 'naver'
-    naverKeyId: '',                 // 네이버 클라우드 플랫폼 Maps Client ID (ncpKeyId)
+    provider: 'naver',               // 'leaflet' | 'naver'
+    naverKeyId: 'i1zr2ij0ul',       // 네이버 클라우드 플랫폼 Maps Client ID (ncpKeyId) — 공개되어도 되는 식별자
     center: { lat: 36.989297, lng: 127.112250 },
     zoom: 17,
+    naverZoom: 16,
     minZoom: 13,
     maxZoom: 19,
-    label: '평택 티웨딩홀 본관 5F 투게더홀',
+    label: '평택 티웨딩홀 본관 5층 투게더홀',
     tiles: {
       url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       attribution: '© OpenStreetMap contributors',
@@ -618,6 +619,7 @@
 
   function createLeafletMap(canvas) {
     if (typeof window.L === 'undefined') return null;
+    document.documentElement.setAttribute('data-map-provider', 'leaflet');
 
     var map = window.L.map(canvas, {
       center: [MAP.center.lat, MAP.center.lng],
@@ -666,9 +668,9 @@
     var center = new naver.maps.LatLng(MAP.center.lat, MAP.center.lng);
     var map = new naver.maps.Map(canvas, {
       center: center,
-      zoom: MAP.zoom,
-      minZoom: MAP.minZoom,
-      maxZoom: MAP.maxZoom,
+      zoom: MAP.naverZoom,
+      minZoom: 10,
+      maxZoom: 20,
       zoomControl: false,
       scaleControl: false,
       logoControl: true,
@@ -685,11 +687,12 @@
         anchor: new naver.maps.Point(17, 42)
       }
     });
+    document.documentElement.setAttribute('data-map-provider', 'naver');
 
     return {
       zoomIn: function () { map.setZoom(map.getZoom() + 1); },
       zoomOut: function () { map.setZoom(map.getZoom() - 1); },
-      reset: function () { map.panTo(center); map.setZoom(MAP.zoom); },
+      reset: function () { map.panTo(center); map.setZoom(MAP.naverZoom); },
       invalidate: function () { naver.maps.Event.trigger(map, 'resize'); },
       onInteract: function (fn) {
         naver.maps.Event.addListener(map, 'dragstart', fn);
@@ -704,8 +707,15 @@
     var s = document.createElement('script');
     s.src = src;
     s.async = true;
-    s.onload = function () { done(!!(window.naver && window.naver.maps)); };
-    s.onerror = function () { done(false); };
+    s.onload = function () {
+      var ok = !!(window.naver && window.naver.maps);
+      if (!ok) document.documentElement.setAttribute('data-naver-map', 'sdk-no-maps');
+      done(ok);
+    };
+    s.onerror = function () {
+      document.documentElement.setAttribute('data-naver-map', 'sdk-error');
+      done(false);
+    };
     document.head.appendChild(s);
   }
 
@@ -749,13 +759,23 @@
       }
     }
 
+    function naverOrFallback() {
+      var inst = null;
+      if (window.naver && window.naver.maps) {
+        try { inst = createNaverMap(canvas); }
+        catch (e) {
+          document.documentElement.setAttribute('data-naver-map', 'init-error');
+          inst = null;
+        }
+      }
+      ready(inst || createLeafletMap(canvas));
+    }
+
     if (MAP.provider === 'naver' && MAP.naverKeyId) {
       if (window.naver && window.naver.maps) {
-        ready(createNaverMap(canvas));
+        naverOrFallback();
       } else {
-        loadNaverSdk(function (ok) {
-          ready(ok ? createNaverMap(canvas) : createLeafletMap(canvas));
-        });
+        loadNaverSdk(function () { naverOrFallback(); });
       }
       return;
     }
@@ -779,7 +799,7 @@
       var url = window.location.href;
       var payload = {
         title: GROOM + ' ♥ ' + BRIDE + ' 결혼합니다',
-        text: '2027년 3월 27일 토요일 오후 4시 30분 · 평택 티웨딩홀 본관 5F 투게더홀',
+        text: '2027년 3월 27일 토요일 오후 4시 30분 · 평택 티웨딩홀 본관 5층 투게더홀',
         url: url
       };
       if (navigator.share) {
