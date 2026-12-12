@@ -411,7 +411,14 @@ p { margin: 0; }
   font-size: 16px;
   line-height: 24px;
   color: var(--ink);
-  margin-bottom: 32px;
+  margin-bottom: 4px;
+}
+.date-venue {
+  font-size: 13.5px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #8B8B8B;
+  margin-bottom: 28px;
 }
 
 .calendar {
@@ -472,45 +479,83 @@ p { margin: 0; }
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 32px;
-  height: 32px;
-  margin: -16px 0 0 -16px;
-  border-radius: 100px;
-  background: var(--accent);
+  width: 31px;
+  height: 28px;
+  margin: -15.5px 0 0 -15.5px;
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath d='M16 28.3S2.1 19.2 2.1 10.7C2.1 5.8 6 2 10.9 2c2.6 0 4.3 1.5 5.1 2.9C16.8 3.5 18.5 2 21.1 2c4.9 0 8.8 3.8 8.8 8.7 0 8.5-13.9 17.6-13.9 17.6Z' fill='%23769C5D'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.cal-cell.wedding span { position: relative; z-index: 1; }
+.cal-cell.wedding span { position: relative; z-index: 1; transform: translateY(-1px); }
 
+/* ---------- D-day 카운트다운 (오도미터) ---------- */
 .countdown {
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  gap: 1px;
+  margin: 22px 10px 4px;
+  padding: 13px 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .58);
+  border: 1px solid rgba(118, 156, 93, .11);
 }
 .cd-cell {
-  width: 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 34px;
 }
 .cd-label {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 24px;
-  color: var(--accent-60);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .13em;
+  text-indent: .13em;
+  text-transform: uppercase;
+  color: #A3B795;
 }
 .cd-num {
-  font-size: 24px;
-  line-height: 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 1.5em;
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.5;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   letter-spacing: .01em;
 }
-.cd-sep {
-  width: 24px;
-  font-size: 16px;
-  line-height: 27px;
-  color: var(--ink);
+
+/* 세로로 구르는 숫자 한 칸 */
+.od {
+  display: inline-block;
+  width: .64em;
+  height: 1.5em;
+  overflow: hidden;
   text-align: center;
-  padding-top: 24px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 14%, #000 86%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 14%, #000 86%, rgba(0,0,0,0) 100%);
+}
+.od-strip {
+  display: block;
+  will-change: transform;
+  transition: transform .62s cubic-bezier(.22, .78, .2, 1);
+}
+.od-digit {
+  display: block;
+  height: 1.5em;
+  line-height: 1.5em;
+}
+
+.cd-sep {
+  width: 11px;
+  padding-top: 17px;
+  font-size: 13px;
+  line-height: 1;
+  text-align: center;
+  color: #C3D0B7;
 }
 
 .dday {
@@ -1161,6 +1206,7 @@ p { margin: 0; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .music.is-playing .music-bars i { animation: none; height: 8px; }
   .gallery-track { transition: none; }
+  .od-strip { transition: none; }
 }
 
 /* 넓은 폰(390~430px)에서 양옆이 비지 않도록 화면 폭을 그대로 사용 */
