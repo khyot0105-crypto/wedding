@@ -188,7 +188,7 @@ p { margin: 0; }
 
 .hero-photo {
   width: calc(100% - 55px);
-  max-width: 320px;
+  max-width: 375px;
   margin: 0 auto;
   aspect-ratio: 320 / 429;
   border-radius: 1000px 1000px 0 0;
@@ -763,6 +763,13 @@ p { margin: 0; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .music.is-playing .music-bars i { animation: none; height: 8px; }
   .gallery-track { transition: none; }
+}
+
+/* 넓은 폰(390~430px)에서 양옆이 비지 않도록 화면 폭을 그대로 사용 */
+@media (max-width: 430px) {
+  .page,
+  .footer { max-width: 100%; }
+  .music { right: 12px; }
 }
 
 /* 아주 작은 화면 보정 */
