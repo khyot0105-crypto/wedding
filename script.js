@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var WEDDING = new Date('2027-03-27T16:00:00+09:00');
+  var WEDDING = new Date('2027-03-27T16:30:00+09:00');
   var GROOM = '김효태';
   var BRIDE = '김나경';
   var GALLERY = [
@@ -62,28 +62,75 @@
     });
   });
 
-  /* ---------------- opening ---------------- */
+  /* ---------------- opening (1단계 Our Wedding Day → 2단계 사진 오프닝) ---------------- */
   var opening = $('#opening');
-  var openingTimer = null;
+  var opStage1 = $('#opStage1');
+  var opStage2 = $('#opStage2');
+  var opSkip = $('#opSkip');
+  var opSound = $('#opSound');
+  var opTimers = [];
 
-  function closeOpening() {
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STAGE2_AT = reducedMotion ? 800 : 2100;
+  var OPENING_END = reducedMotion ? 2400 : 5400;
+
+  function opLater(fn, ms) { opTimers.push(setTimeout(fn, ms)); }
+  function opClear() { opTimers.forEach(clearTimeout); opTimers = []; }
+
+  function endOpening() {
     if (!opening || opening.classList.contains('hide')) return;
+    opClear();
     opening.classList.add('hide');
     document.body.classList.remove('is-locked');
-    clearTimeout(openingTimer);
-    setTimeout(function () { if (opening && opening.parentNode) opening.parentNode.removeChild(opening); }, 900);
+    setTimeout(function () {
+      if (opening && opening.parentNode) opening.parentNode.removeChild(opening);
+    }, 950);
     startAutoplay();
+  }
+
+  function toStage2() {
+    if (!opStage1 || !opStage2) return;
+    opStage1.classList.add('out');
+    opStage2.classList.add('in');
+    opStage1.setAttribute('aria-hidden', 'true');
+    opStage2.setAttribute('aria-hidden', 'false');
   }
 
   if (opening) {
     document.body.classList.add('is-locked');
-    openingTimer = setTimeout(closeOpening, 2900);
-    opening.addEventListener('click', closeOpening);
-    opening.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); closeOpening(); }
+    opLater(toStage2, STAGE2_AT);
+    opLater(endOpening, OPENING_END);
+
+    opening.addEventListener('click', function (e) {
+      // 음악 버튼은 오프닝을 닫지 않음
+      if (e.target && e.target.closest && e.target.closest('#opSound')) return;
+      endOpening();
     });
+    opening.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); endOpening(); }
+    });
+
+    if (opSkip) {
+      opSkip.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        endOpening();
+      });
+    }
+
+    // 오프닝 음악 토글 (2단계 우상단) — 하단 음악 버튼과 같은 상태
+    if (opSound) {
+      opSound.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (musicBtn) musicBtn.click();
+      });
+    }
+
     // 오프닝이 이미 지난 뒤 스크롤 잠금이 남지 않도록
-    window.addEventListener('pageshow', function () { if (opening.classList.contains('hide')) document.body.classList.remove('is-locked'); });
+    window.addEventListener('pageshow', function () {
+      if (opening.classList.contains('hide')) document.body.classList.remove('is-locked');
+    });
   }
 
   /* ---------------- music ---------------- */
@@ -93,10 +140,16 @@
   var disarmAutoStart = null;
 
   function setMusicState(playing) {
-    if (!musicBtn) return;
-    musicBtn.classList.toggle('is-playing', playing);
-    musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    musicBtn.setAttribute('aria-label', playing ? '음악 정지' : '음악 재생');
+    if (musicBtn) {
+      musicBtn.classList.toggle('is-playing', playing);
+      musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      musicBtn.setAttribute('aria-label', playing ? '음악 정지' : '음악 재생');
+    }
+    if (opSound) {
+      opSound.classList.toggle('is-playing', playing);
+      opSound.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      opSound.setAttribute('aria-label', playing ? '음악 정지' : '음악 재생');
+    }
   }
 
   function playMusic() {
@@ -436,6 +489,187 @@
     }
   })();
 
+  /* ---------------- 인터랙티브 지도 ----------------
+     지도 제공처 설정은 여기 한 곳만 바꾸면 됩니다.
+     · 기본: Leaflet + OpenStreetMap 타일 (키 없이 동작)
+     · 네이버 지도 JS API는 도메인별 Client ID(ncpKeyId)가 필요합니다.
+       NCP 콘솔 > Maps > Client ID를 naverKeyId에 넣고 provider를 'naver'로 바꾸면
+       같은 마커·버튼·위치 복귀가 네이버 지도 위에서 그대로 동작합니다.
+       (Web 서비스 URL에 https://khyot0105-crypto.github.io 등록 필요)
+     · VWorld 키를 받으면 tiles.url만 VWorld 2D 타일 주소로 교체하면 됩니다. */
+  var MAP = {
+    provider: 'leaflet',            // 'leaflet' | 'naver'
+    naverKeyId: '',                 // 네이버 클라우드 플랫폼 Maps Client ID (ncpKeyId)
+    center: { lat: 36.989297, lng: 127.112250 },
+    zoom: 17,
+    minZoom: 13,
+    maxZoom: 19,
+    label: '평택 티웨딩홀',
+    tiles: {
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: '© OpenStreetMap contributors',
+      maxZoom: 19
+    }
+  };
+
+  var MAP_PIN_SVG =
+    '<svg viewBox="0 0 34 44" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+      '<path d="M17 3.2c-6.2 0-11.2 4.9-11.2 11 0 8.2 11.2 19.6 11.2 19.6S28.2 22.4 28.2 14.2c0-6.1-5-11-11.2-11Z" fill="#769C5D"/>' +
+      '<circle cx="17" cy="14" r="4.1" fill="#fff"/>' +
+    '</svg>';
+
+  function mapPinHtml() {
+    return '<div class="map-pin">' + MAP_PIN_SVG +
+      '<span class="map-pin-label">' + MAP.label + '</span></div>';
+  }
+
+  function createLeafletMap(canvas) {
+    if (typeof window.L === 'undefined') return null;
+
+    var map = window.L.map(canvas, {
+      center: [MAP.center.lat, MAP.center.lng],
+      zoom: MAP.zoom,
+      minZoom: MAP.minZoom,
+      maxZoom: MAP.maxZoom,
+      zoomControl: false,
+      scrollWheelZoom: false,
+      touchZoom: true,
+      tap: false,
+      keyboard: true
+    });
+
+    window.L.tileLayer(MAP.tiles.url, {
+      maxZoom: MAP.tiles.maxZoom,
+      attribution: MAP.tiles.attribution,
+      crossOrigin: true
+    }).addTo(map);
+
+    window.L.marker([MAP.center.lat, MAP.center.lng], {
+      icon: window.L.divIcon({
+        className: 'map-pin-wrap',
+        html: mapPinHtml(),
+        iconSize: [34, 44],
+        iconAnchor: [17, 42]
+      }),
+      title: MAP.label,
+      keyboard: false
+    }).addTo(map);
+
+    return {
+      zoomIn: function () { map.zoomIn(); },
+      zoomOut: function () { map.zoomOut(); },
+      reset: function () { map.flyTo([MAP.center.lat, MAP.center.lng], MAP.zoom, { duration: 0.6 }); },
+      invalidate: function () { map.invalidateSize(); },
+      onInteract: function (fn) {
+        map.on('dragstart zoomstart', fn);
+      }
+    };
+  }
+
+  function createNaverMap(canvas) {
+    var naver = window.naver;
+    if (!naver || !naver.maps) return null;
+
+    var center = new naver.maps.LatLng(MAP.center.lat, MAP.center.lng);
+    var map = new naver.maps.Map(canvas, {
+      center: center,
+      zoom: MAP.zoom,
+      minZoom: MAP.minZoom,
+      maxZoom: MAP.maxZoom,
+      zoomControl: false,
+      scaleControl: false,
+      logoControl: true,
+      mapDataControl: false
+    });
+
+    var marker = new naver.maps.Marker({
+      position: center,
+      map: map,
+      title: MAP.label,
+      icon: {
+        content: mapPinHtml(),
+        size: new naver.maps.Size(34, 44),
+        anchor: new naver.maps.Point(17, 42)
+      }
+    });
+
+    return {
+      zoomIn: function () { map.setZoom(map.getZoom() + 1); },
+      zoomOut: function () { map.setZoom(map.getZoom() - 1); },
+      reset: function () { map.panTo(center); map.setZoom(MAP.zoom); },
+      invalidate: function () { naver.maps.Event.trigger(map, 'resize'); },
+      onInteract: function (fn) {
+        naver.maps.Event.addListener(map, 'dragstart', fn);
+        naver.maps.Event.addListener(map, 'zoom_changed', fn);
+      },
+      marker: marker
+    };
+  }
+
+  function loadNaverSdk(done) {
+    var src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(MAP.naverKeyId);
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = function () { done(!!(window.naver && window.naver.maps)); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  }
+
+  (function interactiveMap() {
+    var canvas = $('#mapCanvas');
+    var wrap = $('#mapEmbed');
+    if (!canvas || !wrap) return;
+
+    var api = null;
+
+    function ready(instance) {
+      api = instance;
+      if (!api) { wrap.classList.add('failed'); return; }
+
+      var resetBtn = $('#mapReset');
+      var zoomInBtn = $('#mapZoomIn');
+      var zoomOutBtn = $('#mapZoomOut');
+      var hint = $('#mapHint');
+
+      if (resetBtn) resetBtn.addEventListener('click', function () { api.reset(); });
+      if (zoomInBtn) zoomInBtn.addEventListener('click', function () { api.zoomIn(); });
+      if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { api.zoomOut(); });
+
+      if (hint) {
+        var hideHint = function () { hint.classList.add('gone'); };
+        api.onInteract(hideHint);
+        setTimeout(hideHint, 6000);
+      }
+
+      // 표지 등 레이아웃 변화 후 지도 크기 재계산
+      setTimeout(function () { api.invalidate(); }, 500);
+      window.addEventListener('resize', function () { api.invalidate(); });
+      window.addEventListener('orientationchange', function () { setTimeout(function () { api.invalidate(); }, 300); });
+      if ('IntersectionObserver' in window) {
+        var mo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { api.invalidate(); mo.disconnect(); }
+          });
+        }, { threshold: 0.15 });
+        mo.observe(wrap);
+      }
+    }
+
+    if (MAP.provider === 'naver' && MAP.naverKeyId) {
+      if (window.naver && window.naver.maps) {
+        ready(createNaverMap(canvas));
+      } else {
+        loadNaverSdk(function (ok) {
+          ready(ok ? createNaverMap(canvas) : createLeafletMap(canvas));
+        });
+      }
+      return;
+    }
+
+    ready(createLeafletMap(canvas));
+  })();
+
   /* ---------------- accordion ---------------- */
   $$('.acc-head').forEach(function (head) {
     head.addEventListener('click', function () {
@@ -452,7 +686,7 @@
       var url = window.location.href;
       var payload = {
         title: GROOM + ' ♥ ' + BRIDE + ' 결혼합니다',
-        text: '2027년 3월 27일 토요일 오후 4시 · 평택 티웨딩홀',
+        text: '2027년 3월 27일 토요일 오후 4시 30분 · 평택 티웨딩홀',
         url: url
       };
       if (navigator.share) {
@@ -478,7 +712,7 @@
   }
 
   /* ---------------- scroll reveal ---------------- */
-  var revealTargets = $$('.title, .verse, .parents, .date-line, .calendar, .dday, .gallery-viewport, .gallery-count, .place-head, .place-info, .map-view, .map-buttons, .roughmap-row, .directions, .gift-msg, .acc, .wreath-box, .share-btn');
+  var revealTargets = $$('.sec-head, .verse, .parents, .date-line, .calendar, .dday, .gallery-viewport, .gallery-count, .place-info, .map-embed, .map-buttons, .roughmap-row, .directions, .gift-msg, .acc, .wreath-box, .share-btn');
   revealTargets.forEach(function (el) { el.classList.add('reveal'); });
 
   if ('IntersectionObserver' in window) {

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>김효태 ♥ 김나경 결혼합니다</title>
-<meta name="description" content="2027년 3월 27일 토요일 오후 4시 · 평택 티웨딩홀">
+<meta name="description" content="2027년 3월 27일 토요일 오후 4시 30분 · 평택 티웨딩홀">
 <meta name="theme-color" content="#FCFCFA">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="김효태 ♥ 김나경 결혼합니다">
-<meta property="og:description" content="2027년 3월 27일 토요일 오후 4시 · 평택 티웨딩홀">
+<meta property="og:description" content="2027년 3월 27일 토요일 오후 4시 30분 · 평택 티웨딩홀">
 <meta property="og:image" content="https://khyot0105-crypto.github.io/wedding/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://khyot0105-crypto.github.io/wedding/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="김효태 ♥ 김나경 결혼합니다">
-<meta name="twitter:description" content="2027년 3월 27일 토요일 오후 4시 · 평택 티웨딩홀">
+<meta name="twitter:description" content="2027년 3월 27일 토요일 오후 4시 30분 · 평택 티웨딩홀">
 <meta name="twitter:image" content="https://khyot0105-crypto.github.io/wedding/assets/og-image.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -24,19 +24,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT@2/fonts/variable/woff2/SUIT-Variable.min.css">
-<link rel="stylesheet" href="style.css?v=20261212c">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=20261212d">
 </head>
 <body>
 
-<!-- 오프닝 -->
+<!-- 오프닝 (1단계: Our Wedding Day → 2단계: 사진 블러 + 효태 ♥ 나경) -->
 <div class="opening" id="opening" role="button" tabindex="0" aria-label="오프닝 건너뛰기">
-  <div class="opening-inner">
-    <div class="opening-letters" aria-hidden="true">
-      <span>O</span><span>u</span><span>r</span><span class="gap"></span><span>W</span><span>e</span><span>d</span><span>d</span><span>i</span><span>n</span><span>g</span><span class="gap"></span><span>D</span><span>a</span><span>y</span>
+
+  <!-- 1단계 -->
+  <div class="op-stage op-stage-1" id="opStage1">
+    <div class="opening-inner">
+      <div class="opening-letters" aria-hidden="true">
+        <span>O</span><span>u</span><span>r</span><span class="gap"></span><span>W</span><span>e</span><span>d</span><span>d</span><span>i</span><span>n</span><span>g</span><span class="gap"></span><span>D</span><span>a</span><span>y</span>
+      </div>
+      <div class="opening-rule"></div>
+      <div class="opening-date">2027. 03. 27 SAT</div>
     </div>
-    <div class="opening-rule"></div>
-    <div class="opening-date">2027. 03. 27 SAT</div>
   </div>
+
+  <!-- 2단계 -->
+  <div class="op-stage op-stage-2" id="opStage2" aria-hidden="true">
+    <div class="op-bg" aria-hidden="true"></div>
+    <div class="op-veil" aria-hidden="true"></div>
+    <div class="op-center">
+      <p class="op-names">효태 <span class="op-heart">♥</span> 나경</p>
+      <p class="op-msg">결혼합니다.</p>
+    </div>
+    <p class="op-date">2027.03.27 토요일 오후 4시 30분</p>
+    <button class="op-skip" type="button" id="opSkip">SKIP</button>
+    <button class="op-sound" type="button" id="opSound" aria-label="음악 재생" aria-pressed="false">
+      <svg class="ico-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.7H3.6v6.6h2.9L11 19V5Z"/><path d="M15.4 9.2 19.8 14M19.8 9.2l-4.4 4.8"/></svg>
+      <svg class="ico-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.7H3.6v6.6h2.9L11 19V5Z"/><path d="M15 9.3a4 4 0 0 1 0 5.4M17.7 6.7a7.6 7.6 0 0 1 0 10.6"/></svg>
+    </button>
+  </div>
+
 </div>
 
 <!-- 음악 -->
@@ -66,14 +88,17 @@
       <span class="hero-name">김나경</span>
     </div>
     <div class="hero-meta">
-      <p class="hero-date">2027년 3월 27일 토요일 오후 4시</p>
+      <p class="hero-date">2027년 3월 27일 토요일 오후 4시 30분</p>
       <p class="hero-venue">평택 티웨딩홀</p>
     </div>
   </section>
 
   <!-- 초대합니다 -->
   <section class="invite">
-    <h2 class="title">초대합니다</h2>
+    <div class="sec-head">
+      <p class="sec-eyebrow">INVITATION</p>
+      <h2 class="sec-title">초대합니다</h2>
+    </div>
     <div class="invite-body">
       <p class="verse">서로의 계절을 함께 걸어온 두 사람이
 이제 한 길을 나란히 걷고자 합니다.
@@ -93,8 +118,11 @@
 
   <!-- 예식 일정 -->
   <section class="schedule">
-    <h2 class="title">예식 일정</h2>
-    <p class="date-line">2027년 3월 27일 토요일 오후 4시</p>
+    <div class="sec-head">
+      <p class="sec-eyebrow">WEDDING DATE</p>
+      <h2 class="sec-title">예식 일정</h2>
+    </div>
+    <p class="date-line">2027년 3월 27일 토요일 오후 4시 30분</p>
 
     <div class="calendar">
       <p class="cal-month">3월</p>
@@ -132,7 +160,10 @@
 
   <!-- 갤러리 -->
   <section class="gallery">
-    <h2 class="title">갤러리</h2>
+    <div class="sec-head">
+      <p class="sec-eyebrow">GALLERY</p>
+      <h2 class="sec-title">갤러리</h2>
+    </div>
     <div class="gallery-viewport" id="galleryViewport">
       <!-- 갤러리 사진: assets/gallery-1~4.jpg 를 같은 이름으로 교체하면 바로 반영됩니다 -->
       <div class="gallery-track" id="galleryTrack">
@@ -153,9 +184,9 @@
 
   <!-- 오시는 길 -->
   <section class="place" id="location">
-    <div class="place-head">
-      <p class="place-eyebrow">LOCATION</p>
-      <h2 class="place-title">오시는 길</h2>
+    <div class="sec-head">
+      <p class="sec-eyebrow">LOCATION</p>
+      <h2 class="sec-title">오시는 길</h2>
     </div>
 
     <div class="place-info">
@@ -176,10 +207,26 @@
       </p>
     </div>
 
-    <a class="map-view" href="https://map.naver.com/p/entry/place/34345130" target="_blank" rel="noopener" aria-label="네이버 지도에서 평택 티웨딩홀 위치 열기">
-      <img src="assets/location-map.png" width="990" height="600" alt="평택 티웨딩홀 위치 지도">
-      <span class="map-credit">© OpenStreetMap contributors</span>
-    </a>
+    <!-- 인터랙티브 지도: 손가락/마우스로 드래그·스와이프, 핀치·버튼 확대 -->
+    <div class="map-embed" id="mapEmbed">
+      <div class="map-canvas" id="mapCanvas" role="application" aria-label="평택 티웨딩홀 위치 지도. 손가락으로 끌어 움직이고, 두 손가락으로 확대할 수 있습니다."></div>
+      <p class="map-hint" id="mapHint" aria-hidden="true">지도를 움직여 보세요</p>
+      <button class="map-reset" type="button" id="mapReset" aria-label="웨딩홀 위치로 돌아가기">
+        <span class="map-reset-ico" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.4-6.1 6.4-10.6A6.4 6.4 0 0 0 5.6 10.4C5.6 14.9 12 21 12 21Z"/><circle cx="12" cy="10.2" r="2.3"/></svg>
+        </span>
+        <span>웨딩홀 위치로 돌아가기</span>
+      </button>
+      <div class="map-zoom">
+        <button type="button" id="mapZoomIn" aria-label="지도 확대">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" id="mapZoomOut" aria-label="지도 축소">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+      <span class="map-credit" id="mapCredit">© OpenStreetMap contributors</span>
+    </div>
 
     <div class="map-buttons">
       <a class="map-btn" href="https://map.naver.com/p/entry/place/34345130" target="_blank" rel="noopener">
@@ -235,9 +282,12 @@
     </div>
   </section>
 
-  <!-- 마음 전하실 곳 -->
-  <section class="gift">
-    <h2 class="title">마음 전하실 곳</h2>
+  <!-- 안내사항 (마음 전하실 곳 · 화환) -->
+  <section class="notice" id="notice">
+    <div class="sec-head">
+      <p class="sec-eyebrow">NOTICE</p>
+      <h2 class="sec-title">마음 전하실 곳 · 안내사항</h2>
+    </div>
     <p class="gift-msg">함께해 주시는 마음과 축복을
 오래도록 간직하며
 행복한 모습으로 보답하겠습니다.</p>
@@ -329,10 +379,7 @@
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- 화환 안내 -->
-  <section class="wreath">
     <div class="wreath-box">
       <span class="wreath-icon" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -389,6 +436,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="bgm" src="assets/bgm.mp3" preload="none" loop></audio>
-<script src="script.js?v=20261212c"></script>
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="script.js?v=20261212d"></script>
 </body>
 </html>
