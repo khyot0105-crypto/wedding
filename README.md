@@ -16,7 +16,7 @@
 | `assets/gallery-2.jpg` | 갤러리 2번 | 세로 3:4 |
 | `assets/gallery-3.jpg` | 갤러리 3번 | 세로 3:4 |
 | `assets/gallery-4.jpg` | 갤러리 4번 | 세로 3:4 |
-| `assets/og-image.png` | 카카오톡·문자 공유 썸네일 | 가로 1200 × 630 |
+| `assets/og-image.jpg` | 카카오톡·문자 공유 썸네일 | 가로 1200 × 630 |
 
 - 갤러리 사진을 늘리거나 줄이려면 `index.html`의 `.gallery-track` 안에 `<button class="gallery-item">`을 복사해서 추가하면 됩니다. `script.js` 위쪽의 `GALLERY` 배열에도 같은 파일을 추가하면 라이트박스(크게 보기)와 장수 표시가 함께 맞춰집니다.
 - 사진은 `assets/`에 넣은 뒤 용량을 줄여 두면(가로 800~900px, JPEG 품질 80 정도) 손님 폰에서 빨리 열립니다.

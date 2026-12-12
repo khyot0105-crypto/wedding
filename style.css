@@ -572,9 +572,10 @@ p { margin: 0; }
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transition: max-height .38s ease, opacity .3s ease;
+  visibility: hidden;
+  transition: max-height .38s ease, opacity .3s ease, visibility .38s ease;
 }
-.acc-item.open .acc-body { max-height: 240px; opacity: 1; }
+.acc-item.open .acc-body { max-height: 240px; opacity: 1; visibility: visible; }
 .acc-inner { padding-top: 16px; }
 
 .person-line {
