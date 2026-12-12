@@ -25,12 +25,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT@2/fonts/variable/woff2/SUIT-Variable.min.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20261212g">
+<link rel="stylesheet" href="style.css?v=20261212h">
 </head>
 <body>
 
 <!-- 오프닝 (1단계: Our Wedding Day → 2단계: 사진 블러 + 효태 ♥ 나경) -->
-<div class="opening" id="opening" role="button" tabindex="0" aria-label="오프닝 건너뛰기">
+<div class="opening" id="opening">
 
   <!-- 1단계 -->
   <div class="op-stage op-stage-1" id="opStage1">
@@ -52,12 +52,13 @@
       <p class="op-msg">결혼합니다.</p>
     </div>
     <p class="op-date">2027.03.27 토요일 오후 4시 30분</p>
-    <button class="op-skip" type="button" id="opSkip">SKIP</button>
-    <button class="op-sound" type="button" id="opSound" aria-label="음악 재생" aria-pressed="false">
-      <svg class="ico-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.7H3.6v6.6h2.9L11 19V5Z"/><path d="M15.4 9.2 19.8 14M19.8 9.2l-4.4 4.8"/></svg>
-      <svg class="ico-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.7H3.6v6.6h2.9L11 19V5Z"/><path d="M15 9.3a4 4 0 0 1 0 5.4M17.7 6.7a7.6 7.6 0 0 1 0 10.6"/></svg>
-    </button>
   </div>
+
+  <button class="op-skip" type="button" id="opSkip">SKIP</button>
+  <button class="op-sound" type="button" id="opSound" aria-label="음악 재생" aria-pressed="false">
+    <svg class="ico-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.7H3.6v6.6h2.9L11 19V5Z"/><path d="M15.4 9.2 19.8 14M19.8 9.2l-4.4 4.8"/></svg>
+    <svg class="ico-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 8.7H3.6v6.6h2.9L11 19V5Z"/><path d="M15 9.3a4 4 0 0 1 0 5.4M17.7 6.7a7.6 7.6 0 0 1 0 10.6"/></svg>
+  </button>
 
 </div>
 
@@ -435,8 +436,8 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<audio id="bgm" src="assets/bgm.mp3?v=20261212g" preload="none" loop></audio>
+<audio id="bgm" src="assets/bgm.mp3?v=20261212h" preload="none" loop></audio>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="script.js?v=20261212g"></script>
+<script src="script.js?v=20261212h"></script>
 </body>
 </html>

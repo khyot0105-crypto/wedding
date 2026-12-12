@@ -101,19 +101,15 @@
     opLater(toStage2, STAGE2_AT);
     opLater(endOpening, OPENING_END);
 
-    opening.addEventListener('click', function (e) {
-      // 음악 버튼은 오프닝을 닫지 않음
-      if (e.target && e.target.closest && e.target.closest('#opSound')) return;
-      endOpening();
-    });
-    opening.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); endOpening(); }
+    // 오프닝 중 ESC 로 건너뛰기
+    document.addEventListener('keydown', function (e) {
+      if (!opening || opening.classList.contains('hide')) return;
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); endOpening(); }
     });
 
     if (opSkip) {
       opSkip.addEventListener('click', function (e) {
         e.preventDefault();
-        e.stopPropagation();
         endOpening();
       });
     }
@@ -122,7 +118,6 @@
     if (opSound) {
       opSound.addEventListener('click', function (e) {
         e.preventDefault();
-        e.stopPropagation();
         if (musicBtn) musicBtn.click();
       });
     }
