@@ -384,6 +384,58 @@
     });
   }
 
+  /* ---------------- 약도 모달 ---------------- */
+  (function roughmap() {
+    var modal = $('#roughmapModal');
+    var openBtn = $('#roughmapBtn');
+    var closeBtn = $('#roughmapClose');
+    var stage = $('#rmStage');
+    if (!modal || !openBtn) return;
+
+    var rmLastFocus = null;
+
+    function openRoughmap() {
+      rmLastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('is-locked');
+      requestAnimationFrame(function () { modal.classList.add('show'); });
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeRoughmap() {
+      if (modal.hidden) return;
+      modal.classList.remove('show');
+      document.body.classList.remove('is-locked');
+      setTimeout(function () {
+        modal.hidden = true;
+        if (stage) { stage.classList.remove('zoomed'); stage.scrollTop = 0; stage.scrollLeft = 0; }
+      }, 300);
+      if (rmLastFocus && rmLastFocus.focus && !modal.contains(rmLastFocus)) {
+        try { rmLastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+
+    openBtn.addEventListener('click', openRoughmap);
+    if (closeBtn) closeBtn.addEventListener('click', closeRoughmap);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeRoughmap(); });
+    document.addEventListener('keydown', function (e) {
+      if (!modal.hidden && e.key === 'Escape') closeRoughmap();
+    });
+
+    if (stage) {
+      stage.addEventListener('click', function () {
+        var zoomed = stage.classList.toggle('zoomed');
+        if (zoomed) {
+          stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+          stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) / 2);
+        } else {
+          stage.scrollTop = 0;
+          stage.scrollLeft = 0;
+        }
+      });
+    }
+  })();
+
   /* ---------------- accordion ---------------- */
   $$('.acc-head').forEach(function (head) {
     head.addEventListener('click', function () {
@@ -426,7 +478,7 @@
   }
 
   /* ---------------- scroll reveal ---------------- */
-  var revealTargets = $$('.title, .verse, .parents, .date-line, .calendar, .dday, .gallery-viewport, .gallery-count, .place-inner, .directions, .gift-msg, .acc, .wreath-box, .share-btn');
+  var revealTargets = $$('.title, .verse, .parents, .date-line, .calendar, .dday, .gallery-viewport, .gallery-count, .place-head, .place-info, .map-view, .map-buttons, .roughmap-row, .directions, .gift-msg, .acc, .wreath-box, .share-btn');
   revealTargets.forEach(function (el) { el.classList.add('reveal'); });
 
   if ('IntersectionObserver' in window) {
