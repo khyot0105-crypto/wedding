@@ -223,7 +223,7 @@
     if (nextBtn) nextBtn.addEventListener('click', function () { goTo(index + 1); });
 
     // drag / swipe
-    var startX = 0, startY = 0, deltaX = 0, dragging = false, moved = false;
+    var startX = 0, startY = 0, deltaX = 0, dragging = false, moved = false, suppressClick = false;
 
     viewport.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -252,11 +252,12 @@
       dragging = false;
       track.classList.remove('dragging');
       if (moved) {
+        suppressClick = true;
         if (deltaX < -40) goTo(index + 1);
         else if (deltaX > 40) goTo(index - 1);
         else layout();
       }
-      setTimeout(function () { moved = false; }, 60);
+      setTimeout(function () { moved = false; suppressClick = false; deltaX = 0; }, 80);
     }
     viewport.addEventListener('pointerup', endDrag);
     viewport.addEventListener('pointercancel', endDrag);
@@ -264,7 +265,7 @@
 
     items.forEach(function (item, i) {
       item.addEventListener('click', function (e) {
-        if (Math.abs(deltaX) > 10) { e.preventDefault(); return; }
+        if (suppressClick) { e.preventDefault(); return; }
         openLightbox(i);
       });
     });
@@ -308,7 +309,7 @@
     if (!lightbox || lightbox.hidden) return;
     lightbox.classList.remove('show');
     document.body.classList.remove('is-locked');
-    setTimeout(function () { lightbox.hidden = true; lbImg && (lbImg.src = ''); }, 300);
+    setTimeout(function () { lightbox.hidden = true; if (lbImg) lbImg.removeAttribute('src'); }, 300);
     if (lightbox.contains(lastFocus) === false && lastFocus && lastFocus.focus) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
