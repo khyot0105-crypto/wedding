@@ -174,13 +174,13 @@ p { margin: 0; }
   background-image: url(assets/hero.jpg);
   background-size: cover;
   background-position: center 34%;
-  filter: blur(26px) saturate(.92) brightness(1.02);
-  transform: scale(1.14);
+  filter: blur(23px) saturate(.9) brightness(1.03);
+  transform: scale(1.12);
 }
 .op-veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.40) 55%, rgba(255,255,255,.30) 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.44) 52%, rgba(255,255,255,.34) 100%);
 }
 
 .op-center {

@@ -71,8 +71,8 @@
   var opTimers = [];
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var STAGE2_AT = reducedMotion ? 800 : 2100;
-  var OPENING_END = reducedMotion ? 2400 : 5400;
+  var STAGE2_AT = reducedMotion ? 900 : 2800;
+  var OPENING_END = reducedMotion ? 2600 : 6100;
 
   function opLater(fn, ms) { opTimers.push(setTimeout(fn, ms)); }
   function opClear() { opTimers.forEach(clearTimeout); opTimers = []; }
