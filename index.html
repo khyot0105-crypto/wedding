@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT@2/fonts/variable/woff2/SUIT-Variable.min.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=20261212r">
+<link rel="stylesheet" href="style.css?v=20261212s">
 </head>
 <body>
 
@@ -114,6 +114,14 @@
         <p class="parent-line"><span class="parent-role">부 김종철 · 모 김행임 의 차남</span><span class="parent-name groom">김효태</span></p>
         <p class="parent-line"><span class="parent-role">모 박경원 의 장녀</span><span class="parent-name bride">김나경</span></p>
       </div>
+      <div class="invite-contact">
+        <button class="contact-btn" type="button" id="contactsBtn" aria-haspopup="dialog" aria-controls="contactsModal">
+          <span class="contact-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6h2.8l1.4 3.5-1.9 1.3a11.6 11.6 0 0 0 6.7 6.7l1.3-1.9 3.5 1.4v2.8c0 1.2-1 2.1-2.2 2C10.8 18.9 5.1 13.2 4.6 5.8c-.1-1.2.8-2.2 2-2.2Z"/></svg>
+          </span>
+          <span>연락처 보기</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -158,6 +166,16 @@
     </div>
 
     <p class="dday" id="ddayText"></p>
+
+    <div class="cal-actions">
+      <a class="cal-save" href="assets/wedding.ics" type="text/calendar">
+        <span class="cal-save-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.4" rx="2.6"/><path d="M8 3.4v3.2M16 3.4v3.2M3.4 9.9h17.2"/><path d="M12 12.6v5M9.7 15.1h4.6"/></svg>
+        </span>
+        <span>캘린더에 저장</span>
+      </a>
+      <a class="cal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%EA%B9%80%ED%9A%A8%ED%83%9C%20%E2%99%A5%20%EA%B9%80%EB%82%98%EA%B2%BD%20%EA%B2%B0%ED%98%BC%EC%8B%9D&amp;dates=20270327T163000%2F20270327T183000&amp;ctz=Asia%2FSeoul&amp;location=%ED%8F%89%ED%83%9D%20%ED%8B%B0%EC%9B%A8%EB%94%A9%ED%99%80%20%EB%B3%B8%EA%B4%80%205%EC%B8%B5%20%ED%88%AC%EA%B2%8C%EB%8D%94%ED%99%80%20%28%EA%B2%BD%EA%B8%B0%20%ED%8F%89%ED%83%9D%EC%8B%9C%20%ED%8F%89%ED%83%9D5%EB%A1%9C34%EB%B2%88%EA%B8%B8%206-5%29&amp;details=%EA%B9%80%ED%9A%A8%ED%83%9C%20%E2%99%A5%20%EA%B9%80%EB%82%98%EA%B2%BD%EC%9D%98%20%EA%B2%B0%ED%98%BC%EC%8B%9D%EC%9E%85%EB%8B%88%EB%8B%A4.%0A2027%EB%85%84%203%EC%9B%94%2027%EC%9D%BC%20%ED%86%A0%EC%9A%94%EC%9D%BC%20%EC%98%A4%ED%9B%84%204%EC%8B%9C%2030%EB%B6%84%0A%ED%8F%89%ED%83%9D%20%ED%8B%B0%EC%9B%A8%EB%94%A9%ED%99%80%20%EB%B3%B8%EA%B4%80%205%EC%B8%B5%20%ED%88%AC%EA%B2%8C%EB%8D%94%ED%99%80%0Ahttps%3A//khyot0105-crypto.github.io/wedding/" target="_blank" rel="noopener">Google 캘린더로 저장</a>
+    </div>
   </section>
 
   <!-- 갤러리 -->
@@ -436,9 +454,100 @@
   </div>
 </div>
 
+<!-- 연락처 모달 -->
+<div class="contacts-modal" id="contactsModal" hidden role="dialog" aria-modal="true" aria-labelledby="contactsTitle">
+  <div class="cm-panel">
+    <div class="cm-head">
+      <h2 class="cm-title" id="contactsTitle">연락처</h2>
+      <button class="cm-close" type="button" id="contactsClose" aria-label="연락처 닫기">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="cm-body">
+      <section class="cm-group" aria-labelledby="cmGroom">
+        <div class="cm-group-head">
+          <h3 class="cm-group-title" id="cmGroom">신랑측</h3>
+          <span class="cm-group-en">GROOM</span>
+        </div>
+        <ul class="cm-list">
+          <li class="cm-row">
+            <span class="cm-role">신랑</span>
+            <span class="cm-name">김효태</span>
+            <span class="cm-links">
+              <a class="cm-link" href="tel:01053168174" aria-label="신랑 김효태에게 전화">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6h2.8l1.4 3.5-1.9 1.3a11.6 11.6 0 0 0 6.7 6.7l1.3-1.9 3.5 1.4v2.8c0 1.2-1 2.1-2.2 2C10.8 18.9 5.1 13.2 4.6 5.8c-.1-1.2.8-2.2 2-2.2Z"/></svg>
+              </a>
+              <a class="cm-link" href="sms:01053168174" aria-label="신랑 김효태에게 문자">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.8h13a2.2 2.2 0 0 1 2.2 2.2v7.2a2.2 2.2 0 0 1-2.2 2.2h-7.1L7 19.6v-3.2H5.5a2.2 2.2 0 0 1-2.2-2.2V7a2.2 2.2 0 0 1 2.2-2.2Z"/></svg>
+              </a>
+            </span>
+          </li>
+          <li class="cm-row">
+            <span class="cm-role">신랑 아버지</span>
+            <span class="cm-name">김종철</span>
+            <span class="cm-links">
+              <a class="cm-link" href="tel:01086738174" aria-label="신랑 아버지 김종철에게 전화">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6h2.8l1.4 3.5-1.9 1.3a11.6 11.6 0 0 0 6.7 6.7l1.3-1.9 3.5 1.4v2.8c0 1.2-1 2.1-2.2 2C10.8 18.9 5.1 13.2 4.6 5.8c-.1-1.2.8-2.2 2-2.2Z"/></svg>
+              </a>
+              <a class="cm-link" href="sms:01086738174" aria-label="신랑 아버지 김종철에게 문자">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.8h13a2.2 2.2 0 0 1 2.2 2.2v7.2a2.2 2.2 0 0 1-2.2 2.2h-7.1L7 19.6v-3.2H5.5a2.2 2.2 0 0 1-2.2-2.2V7a2.2 2.2 0 0 1 2.2-2.2Z"/></svg>
+              </a>
+            </span>
+          </li>
+          <li class="cm-row">
+            <span class="cm-role">신랑 어머니</span>
+            <span class="cm-name">김행임</span>
+            <span class="cm-links">
+              <a class="cm-link" href="tel:01073328174" aria-label="신랑 어머니 김행임에게 전화">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6h2.8l1.4 3.5-1.9 1.3a11.6 11.6 0 0 0 6.7 6.7l1.3-1.9 3.5 1.4v2.8c0 1.2-1 2.1-2.2 2C10.8 18.9 5.1 13.2 4.6 5.8c-.1-1.2.8-2.2 2-2.2Z"/></svg>
+              </a>
+              <a class="cm-link" href="sms:01073328174" aria-label="신랑 어머니 김행임에게 문자">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.8h13a2.2 2.2 0 0 1 2.2 2.2v7.2a2.2 2.2 0 0 1-2.2 2.2h-7.1L7 19.6v-3.2H5.5a2.2 2.2 0 0 1-2.2-2.2V7a2.2 2.2 0 0 1 2.2-2.2Z"/></svg>
+              </a>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cm-group" aria-labelledby="cmBride">
+        <div class="cm-group-head">
+          <h3 class="cm-group-title" id="cmBride">신부측</h3>
+          <span class="cm-group-en">BRIDE</span>
+        </div>
+        <ul class="cm-list">
+          <li class="cm-row">
+            <span class="cm-role">신부</span>
+            <span class="cm-name">김나경</span>
+            <span class="cm-links">
+              <a class="cm-link" href="tel:01021107469" aria-label="신부 김나경에게 전화">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6h2.8l1.4 3.5-1.9 1.3a11.6 11.6 0 0 0 6.7 6.7l1.3-1.9 3.5 1.4v2.8c0 1.2-1 2.1-2.2 2C10.8 18.9 5.1 13.2 4.6 5.8c-.1-1.2.8-2.2 2-2.2Z"/></svg>
+              </a>
+              <a class="cm-link" href="sms:01021107469" aria-label="신부 김나경에게 문자">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.8h13a2.2 2.2 0 0 1 2.2 2.2v7.2a2.2 2.2 0 0 1-2.2 2.2h-7.1L7 19.6v-3.2H5.5a2.2 2.2 0 0 1-2.2-2.2V7a2.2 2.2 0 0 1 2.2-2.2Z"/></svg>
+              </a>
+            </span>
+          </li>
+          <li class="cm-row">
+            <span class="cm-role">신부 어머니</span>
+            <span class="cm-name">박경원</span>
+            <span class="cm-links">
+              <a class="cm-link" href="tel:01087527469" aria-label="신부 어머니 박경원에게 전화">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.6h2.8l1.4 3.5-1.9 1.3a11.6 11.6 0 0 0 6.7 6.7l1.3-1.9 3.5 1.4v2.8c0 1.2-1 2.1-2.2 2C10.8 18.9 5.1 13.2 4.6 5.8c-.1-1.2.8-2.2 2-2.2Z"/></svg>
+              </a>
+              <a class="cm-link" href="sms:01087527469" aria-label="신부 어머니 박경원에게 문자">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.8h13a2.2 2.2 0 0 1 2.2 2.2v7.2a2.2 2.2 0 0 1-2.2 2.2h-7.1L7 19.6v-3.2H5.5a2.2 2.2 0 0 1-2.2-2.2V7a2.2 2.2 0 0 1 2.2-2.2Z"/></svg>
+              </a>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<audio id="bgm" src="assets/bgm.mp3?v=20261212r" preload="none" loop></audio>
+<audio id="bgm" src="assets/bgm.mp3?v=20261212s" preload="none" loop></audio>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="script.js?v=20261212r"></script>
+<script src="script.js?v=20261212s"></script>
 </body>
 </html>

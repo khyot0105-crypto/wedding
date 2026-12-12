@@ -400,6 +400,28 @@ p { margin: 0; }
 .parent-name.groom { color: var(--groom); }
 .parent-name.bride { color: var(--bride); }
 
+/* 연락처 보기 버튼 */
+.invite-contact { margin-top: 30px; }
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 148px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 100px;
+  background: linear-gradient(180deg, #93AE7B 0%, #769C5D 100%);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  box-shadow: 0 5px 14px rgba(118, 156, 93, .3);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.contact-btn:active { transform: scale(.97); box-shadow: 0 3px 9px rgba(118, 156, 93, .34); }
+.contact-ico { display: inline-flex; opacity: .95; }
+
 /* ---------- 예식 일정 ---------- */
 .schedule {
   padding: 48px 24px;
@@ -569,6 +591,47 @@ p { margin: 0; }
 .dday .groom { color: var(--groom); }
 .dday .bride { color: var(--bride); }
 .dday .heart { color: var(--bride); }
+
+/* 캘린더 저장 버튼 */
+.cal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+.cal-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 152px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(118, 156, 93, .38);
+  color: #5E7C49;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  box-shadow: 0 3px 10px rgba(118, 156, 93, .10);
+  transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.cal-save:active { transform: scale(.97); background: rgba(118, 156, 93, .10); }
+.cal-save-ico { display: inline-flex; color: #7C9A64; }
+.cal-google {
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #939393;
+  text-decoration: underline;
+  text-decoration-color: rgba(147, 147, 147, .45);
+  text-underline-offset: 3px;
+  transition: color .16s ease;
+}
+.cal-google:active { color: var(--accent); }
 
 /* ---------- 갤러리 ---------- */
 .gallery { padding: 64px 0; }
@@ -1184,6 +1247,144 @@ p { margin: 0; }
   font-size: 11px;
   letter-spacing: -0.01em;
   color: #9C9C9C;
+}
+
+/* ---------- 연락처 모달 ---------- */
+.contacts-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 175;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(26, 32, 28, .55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity .28s ease;
+}
+.contacts-modal[hidden] { display: none; }
+.contacts-modal.show { opacity: 1; }
+
+.cm-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  max-height: min(82vh, 640px);
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, .3);
+  overflow: hidden;
+  transform: translateY(14px) scale(.99);
+  transition: transform .3s cubic-bezier(.2, .7, .3, 1);
+}
+.contacts-modal.show .cm-panel { transform: none; }
+
+.cm-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid #F0F1EB;
+}
+.cm-title {
+  margin: 0;
+  font-family: var(--title);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.cm-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: -8px;
+  border-radius: 50%;
+  color: #9A9A9A;
+  transition: background .15s ease, color .15s ease;
+}
+.cm-close:active { background: #F2F3ED; color: #6F6F6F; }
+
+.cm-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 22px 20px 34px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cm-group + .cm-group { margin-top: 38px; }
+.cm-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #D9DFD1;
+}
+.cm-group-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.cm-group-en {
+  font-family: var(--serif);
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  color: #B7C7A4;
+}
+
+.cm-list { margin: 0; padding: 0; list-style: none; }
+.cm-row {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 62px;
+}
+.cm-row + .cm-row { border-top: 1px solid #F0F1EB; }
+.cm-role {
+  font-size: 13.5px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.cm-name {
+  font-size: 15.5px;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  color: var(--ink);
+  text-align: center;
+}
+.cm-links { display: flex; align-items: center; gap: 2px; }
+.cm-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #A3B49A;
+  transition: background .15s ease, color .15s ease;
+}
+.cm-link:active { background: rgba(118, 156, 93, .12); color: var(--accent); }
+.cm-link svg { display: block; width: 21px; height: 21px; }
+
+@media (max-width: 430px) {
+  .contacts-modal { padding: 0; }
+  .cm-panel { max-width: none; max-height: none; height: 100%; border-radius: 0; box-shadow: none; }
+  .cm-head { padding-top: max(18px, calc(env(safe-area-inset-top) + 10px)); }
+  .cm-body { padding-bottom: max(34px, calc(env(safe-area-inset-bottom) + 24px)); }
 }
 
 /* ---------- 토스트 ---------- */

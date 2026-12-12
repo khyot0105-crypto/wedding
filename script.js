@@ -662,6 +662,57 @@
     }
   })();
 
+  /* ---------------- 연락처 모달 ---------------- */
+  (function contacts() {
+    var modal = $('#contactsModal');
+    var openBtn = $('#contactsBtn');
+    var closeBtn = $('#contactsClose');
+    if (!modal || !openBtn) return;
+
+    var cmLastFocus = null;
+
+    function openContacts() {
+      cmLastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('is-locked');
+      requestAnimationFrame(function () { modal.classList.add('show'); });
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeContacts() {
+      if (modal.hidden) return;
+      modal.classList.remove('show');
+      document.body.classList.remove('is-locked');
+      setTimeout(function () { modal.hidden = true; }, 280);
+      if (cmLastFocus && cmLastFocus.focus && !modal.contains(cmLastFocus)) {
+        try { cmLastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+
+    openBtn.addEventListener('click', openContacts);
+    if (closeBtn) closeBtn.addEventListener('click', closeContacts);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeContacts(); });
+
+    // Esc 닫기 + 모달 안에서 초점 순환
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeContacts(); return; }
+      if (e.key !== 'Tab') return;
+      var items = $$('a[href], button:not([disabled])', modal).filter(function (el) {
+        return el.offsetParent !== null;
+      });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      var active = document.activeElement;
+      var outside = !modal.contains(active);
+      if (e.shiftKey && (active === first || outside)) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (active === last || outside)) {
+        e.preventDefault(); first.focus();
+      }
+    });
+  })();
+
   /* ---------------- 인터랙티브 지도 ----------------
      지도 제공처 설정은 여기 한 곳만 바꾸면 됩니다.
      · 기본: Leaflet + OpenStreetMap 타일 (키 없이 동작)
@@ -905,7 +956,7 @@
   }
 
   /* ---------------- scroll reveal ---------------- */
-  var revealTargets = $$('.sec-head, .verse, .parents, .date-line, .date-venue, .calendar, .dday, .gallery-viewport, .gallery-count, .place-info, .map-embed, .map-buttons, .roughmap-row, .directions, .gift-msg, .acc, .wreath-box, .share-btn');
+  var revealTargets = $$('.sec-head, .verse, .parents, .invite-contact, .date-line, .date-venue, .calendar, .dday, .cal-actions, .gallery-viewport, .gallery-count, .place-info, .map-embed, .map-buttons, .roughmap-row, .directions, .gift-msg, .acc, .wreath-box, .share-btn');
   revealTargets.forEach(function (el) { el.classList.add('reveal'); });
 
   if ('IntersectionObserver' in window) {
