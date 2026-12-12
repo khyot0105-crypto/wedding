@@ -369,7 +369,7 @@ p { margin: 0; }
   padding: 64px 24px;
   text-align: center;
 }
-.invite-body { max-width: 280px; margin: 0 auto; }
+.invite-body { max-width: 300px; margin: 0 auto; }
 
 .verse {
   font-size: 16px;
@@ -384,13 +384,18 @@ p { margin: 0; }
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 16px;
-  flex-wrap: nowrap;
+  gap: 10px;
+  flex-wrap: wrap;
   font-size: 16px;
-  line-height: 1.19;
+  line-height: 1.5;
 }
-.parent-role { color: var(--muted); white-space: nowrap; }
-.parent-name { color: var(--muted); }
+.parent-role {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+}
+.parent-name { color: var(--muted); white-space: nowrap; }
 .parent-name.groom { color: var(--groom); }
 .parent-name.bride { color: var(--bride); }
 
