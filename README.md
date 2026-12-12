@@ -1,6 +1,6 @@
 # 김효태 ♥ 김나경 모바일 청첩장
 
-2027년 3월 27일(토) 오후 4시 30분 · 평택 티웨딩홀
+2027년 3월 27일(토) 오후 4시 30분 · 평택 티웨딩홀 본관 5층 투게더홀
 
 - 배포 주소: https://khyot0105-crypto.github.io/wedding/
 - 바른손카드(letterB) 레퍼런스의 구조·색·여백을 그대로 살려 만든 정적 페이지입니다.
@@ -26,7 +26,8 @@
 - 문구·이름·날짜·계좌·주소: `index.html`
 - 달력에서 표시하는 예식일: `script.js`의 `buildCalendar()` 안 `weddingDate`(현재 27)
 - 디데이 기준 시각: `script.js` 맨 위 `WEDDING` (현재 2027-03-27T16:30:00+09:00)
-- 지도: `assets/location-map.png`는 지도 로딩 실패 시 대체 이미지로만 쓰이고, 실제 지도는 `script.js`의 `MAP` 설정(Leaflet + OpenStreetMap)으로 그립니다. 네이버 지도로 바꾸려면 `MAP.naverKeyId`에 NCP Maps Client ID(ncpKeyId)를 넣고 `MAP.provider`를 `'naver'`로 바꾸세요(도메인 등록 필요).
+- 지도: 네이버 Dynamic Map(NCP Maps, `script.js`의 `MAP` 설정 — `provider: 'naver'`, `naverKeyId`에 ncpKeyId)으로 그립니다. NCP 콘솔의 Web 서비스 URL에 `https://khyot0105-crypto.github.io`가 등록되어 있어야 하며, 키는 공개되어도 되는 Client ID만 쓰고 Client Secret은 프론트엔드에 넣지 않습니다. 네이버 지도가 뜨지 않으면 Leaflet + OpenStreetMap으로 자동 대체되고, `assets/location-map.png`는 그마저 실패할 때의 대체 이미지입니다.
+- 캐시: `style.css`·`script.js`·`bgm.mp3`를 고치면 `index.html`의 `?v=...` 문자열도 함께 올려야 방문자에게 바로 반영됩니다(현재 `20261212r`).
 - 배경음악: `assets/bgm.mp3`를 같은 이름으로 교체
 - 색·글꼴·여백: `style.css` 맨 위 `:root` 변수
 
