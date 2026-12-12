@@ -8,10 +8,10 @@
   var GROOM = '김효태';
   var BRIDE = '김나경';
   var GALLERY = [
-    { src: 'assets/gallery-1.jpg', alt: '웨딩 부케' },
-    { src: 'assets/gallery-2.jpg', alt: '웨딩 테이블' },
-    { src: 'assets/gallery-3.jpg', alt: '예식장 입구' },
-    { src: 'assets/gallery-4.jpg', alt: '청첩장' }
+    { src: 'assets/gallery-1.jpg', alt: '아치 아래에서 꽃다발을 높이 든 신랑과 웃고 있는 신부' },
+    { src: 'assets/gallery-2.jpg', alt: '파란 하늘을 배경으로 베일을 함께 들어 올린 두 사람' },
+    { src: 'assets/gallery-3.jpg', alt: '필름 카메라를 든 신랑 옆에 기댄 신부' },
+    { src: 'assets/gallery-4.jpg', alt: '핑크 드레스 자락에 나란히 앉은 두 사람' }
   ];
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
