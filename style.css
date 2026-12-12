@@ -678,7 +678,7 @@ p { margin: 0; }
 .map-pin-label {
   position: absolute;
   left: 50%;
-  bottom: 46px;
+  bottom: 62px;
   transform: translateX(-50%);
   padding: 4px 10px;
   border-radius: 100px;
