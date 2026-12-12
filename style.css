@@ -485,7 +485,7 @@ p { margin: 0; }
   filter: drop-shadow(0 2px 3px rgba(118, 156, 93, .18));
   background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath d='M16 28.3S2.1 19.2 2.1 10.7C2.1 5.8 6 2 10.9 2c2.6 0 4.3 1.5 5.1 2.9C16.8 3.5 18.5 2 21.1 2c4.9 0 8.8 3.8 8.8 8.7 0 8.5-13.9 17.6-13.9 17.6Z' fill='%23769C5D'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.cal-cell.wedding span { position: relative; z-index: 1; font-size: 15px; transform: translateY(-2px); }
+.cal-cell.wedding span { position: relative; z-index: 1; font-size: 15px; transform: translateY(-4px); }
 
 /* ---------- D-day 카운트다운 (오도미터) ---------- */
 .countdown {
@@ -553,11 +553,11 @@ p { margin: 0; }
 .cd-sep {
   width: 9px;
   margin: 0 3px;
-  padding-top: 31px;
-  font-size: 13px;
+  padding-top: 30px;
+  font-size: 14px;
   line-height: 1;
   text-align: center;
-  color: #B7C7A5;
+  color: #AFC19C;
 }
 
 .dday {
@@ -725,14 +725,14 @@ p { margin: 0; }
 .map-pin-label {
   position: absolute;
   left: 50%;
-  bottom: 66px;
+  bottom: 50px;
   transform: translateX(-50%);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 100px;
   background: #fff;
   box-shadow: 0 2px 8px rgba(64, 80, 60, .18), 0 0 0 4px #fff;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #5E7C49;
