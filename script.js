@@ -72,7 +72,7 @@
     document.body.classList.remove('is-locked');
     clearTimeout(openingTimer);
     setTimeout(function () { if (opening && opening.parentNode) opening.parentNode.removeChild(opening); }, 900);
-    tryStartMusic();
+    startAutoplay();
   }
 
   if (opening) {
@@ -89,7 +89,8 @@
   /* ---------------- music ---------------- */
   var audio = $('#bgm');
   var musicBtn = $('#musicBtn');
-  var musicWanted = false;
+  var userPaused = false;   // 사용자가 직접 정지 → 이후 터치로 재생하지 않음
+  var disarmAutoStart = null;
 
   function setMusicState(playing) {
     if (!musicBtn) return;
@@ -98,29 +99,68 @@
     musicBtn.setAttribute('aria-label', playing ? '음악 정지' : '음악 재생');
   }
 
-  function tryStartMusic() {
-    if (!audio || !musicWanted) return;
+  function playMusic() {
+    if (!audio) return null;
     var p = audio.play();
     if (p && p.catch) p.catch(function () { setMusicState(false); });
+    return p;
+  }
+
+  function clearAutoStart() {
+    if (disarmAutoStart) { disarmAutoStart(); disarmAutoStart = null; }
+  }
+
+  // 자동재생이 막혔을 때: 첫 사용자 제스처에서 한 번 재생
+  function armAutoStart() {
+    if (disarmAutoStart || userPaused || !audio) return;
+    var events = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    function handler(e) {
+      // 음악 버튼은 자체 클릭 처리에 맡김 (제스처로 재생 후 바로 정지되는 것 방지)
+      if (e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
+      if (userPaused) { clearAutoStart(); return; }
+      var p = playMusic();
+      if (p && p.then) p.then(clearAutoStart, function () { /* 다음 제스처에서 다시 시도 */ });
+    }
+    events.forEach(function (ev) {
+      document.addEventListener(ev, handler, { passive: true, capture: true });
+    });
+    disarmAutoStart = function () {
+      events.forEach(function (ev) { document.removeEventListener(ev, handler, true); });
+    };
+  }
+
+  function startAutoplay() {
+    if (!audio || userPaused) return;
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () { setMusicState(true); clearAutoStart(); })
+        .catch(function () { setMusicState(false); armAutoStart(); });
+    } else {
+      armAutoStart();
+    }
   }
 
   if (audio && musicBtn) {
     audio.volume = 0.35;
+
     musicBtn.addEventListener('click', function () {
       if (audio.paused) {
-        musicWanted = true;
-        audio.play().then(function () { setMusicState(true); }).catch(function () {
-          setMusicState(false);
-          toast('음악을 재생할 수 없습니다');
-        });
+        userPaused = false;
+        clearAutoStart();
+        playMusic();
       } else {
-        musicWanted = false;
+        userPaused = true;
+        clearAutoStart();
         audio.pause();
         setMusicState(false);
       }
     });
-    audio.addEventListener('play', function () { setMusicState(true); });
+
+    audio.addEventListener('play', function () { setMusicState(true); clearAutoStart(); });
     audio.addEventListener('pause', function () { setMusicState(false); });
+
+    // 1) 페이지 로드 즉시 자동재생 시도 → 2) 막히면 첫 제스처에서 재생
+    startAutoplay();
   }
 
   /* ---------------- calendar (2027.03) ---------------- */
