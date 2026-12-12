@@ -884,13 +884,13 @@ p { margin: 0; }
   -webkit-overflow-scrolling: touch;
 }
 .rm-stage img { display: block; width: 100%; height: auto; }
-.rm-stage.zoomed img { width: 220%; }
+.rm-stage.zoomed img { width: 220%; max-width: none; }
 .rm-hint {
   margin-top: 9px;
   text-align: center;
   font-size: 11px;
   letter-spacing: -0.01em;
-  color: #ABABAB;
+  color: #9C9C9C;
 }
 
 /* ---------- 토스트 ---------- */
